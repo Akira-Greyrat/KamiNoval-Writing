@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "baseUrl": ".",
+    "ignoreDeprecations": "5.0",
+    "strict": true,
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "paths": {
+      "@kaminoval/common": ["packages/common/src/index.ts"],
+      "@kaminoval/domain": ["packages/domain/src/index.ts"],
+      "@kaminoval/export": ["packages/export/src/index.ts"],
+      "@kaminoval/ui": ["packages/ui/src/index.ts"],
+      "@kaminoval/providers": ["packages/providers/src/index.ts"],
+      "@kaminoval/skills": ["packages/skills/src/index.ts"],
+      "@kaminoval/storage": ["packages/storage/src/index.ts"],
+      "@/components/*": ["apps/web/components/*"],
+      "@/lib/*": ["apps/web/lib/*"]
+    }
+  }
+}

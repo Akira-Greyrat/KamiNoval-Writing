@@ -1,0 +1,124 @@
+/* KamiNoval tutorial. Uses the html-ppt runtime; ambient idle motion is adapted from AI_Animation (MIT). */
+:root {
+  --guide-paper: #fbf6e9;
+  --guide-paper-deep: #f1e6ce;
+  --guide-ink: #24211c;
+  --guide-muted: #817768;
+  --guide-amber: #bd7537;
+  --guide-amber-soft: #e8c68f;
+  --guide-moss: #77806a;
+  --guide-card: rgba(255, 252, 244, .76);
+  --guide-card-strong: rgba(255, 250, 238, .92);
+  --guide-border: rgba(80, 62, 37, .16);
+  --guide-shadow: 0 18px 50px rgba(95, 74, 41, .12);
+}
+
+* { box-sizing: border-box; }
+html, body { background: var(--guide-paper); color: var(--guide-ink); }
+body.novel-guide { background: var(--guide-paper) url("assets/story-wave-background.png") center center / cover fixed no-repeat; font-family: "Noto Sans SC", "Inter", sans-serif; overflow: hidden; }
+body.novel-guide::before { animation: guide-grain 18s steps(6) infinite; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E"); content: ""; inset: 0; opacity: .11; pointer-events: none; position: fixed; z-index: 3; }
+body.novel-guide .progress-bar { display: none !important; }
+body.novel-guide .deck { background: transparent; }
+body.novel-guide .slide { background: transparent; padding: clamp(34px, 5vw, 78px) clamp(44px, 8vw, 128px); }
+body.novel-guide .slide.is-active { z-index: 5; }
+body.novel-guide .notes { display: none; }
+
+.ambient-canvas { height: 100%; inset: 0; pointer-events: none; position: fixed; width: 100%; z-index: 1; }
+.deck-navigation-hint { align-items: center; bottom: 42px; color: var(--guide-muted); display: flex; font-size: 10px; gap: 9px; left: 50%; letter-spacing: .05em; opacity: .78; pointer-events: none; position: fixed; transform: translateX(-50%); z-index: 9; }
+.deck-navigation-hint i { animation: guide-hint-dash-flow .72s linear infinite; background-image: linear-gradient(90deg, var(--guide-amber) 0 50%, transparent 50% 100%); background-position: 0 0; background-repeat: repeat-x; background-size: 10px 1px; display: block; height: 1px; width: 30px; }
+.tutorial-progress { align-items: center; bottom: 16px; color: var(--guide-muted); display: flex; font-family: "Inter", sans-serif; font-size: 9px; gap: 9px; left: 50%; letter-spacing: .08em; pointer-events: none; position: fixed; text-transform: uppercase; transform: translateX(-50%); width: min(230px, calc(100vw - 44px)); z-index: 9; }
+.tutorial-progress__label { white-space: nowrap; }
+.tutorial-progress__track { background: rgba(94, 73, 41, .16); border-radius: 999px; display: block; flex: 1; height: 2px; overflow: hidden; }
+.tutorial-progress__track b { background: linear-gradient(90deg, var(--guide-amber), #d79a53); border-radius: inherit; display: block; height: 100%; transition: width .34s ease; width: 0; }
+.tutorial-progress__count { color: #88745c; font-size: 9px; font-style: normal; min-width: 34px; text-align: right; white-space: nowrap; }
+.guide-hero, .guide-page { inset: 0; isolation: isolate; position: absolute; z-index: 2; }
+.guide-label { color: var(--guide-amber); display: block; font-family: "Inter", sans-serif; font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+
+.guide-hero { align-items: center; background: radial-gradient(circle at 82% 10%, rgba(240, 218, 175, .38), transparent 29%), radial-gradient(circle at 12% 100%, rgba(206, 213, 194, .3), transparent 28%), rgba(251, 246, 233, .48); display: flex; flex-direction: column; justify-content: flex-start; padding-top: clamp(48px, 8vh, 110px) !important; text-align: center; }
+.guide-hero::after { background: linear-gradient(180deg, transparent 54%, rgba(251, 246, 233, .16)); bottom: 0; content: ""; height: 46%; left: 0; pointer-events: none; position: absolute; right: 0; z-index: -1; }
+.hero-copy { max-width: 1000px; }
+.hero-copy h1, .guide-page h2, .instruction-card h3 { font-family: "Noto Serif SC", "Playfair Display", serif; font-weight: 700; letter-spacing: -.065em; }
+.typewriter-character { visibility: hidden; }
+.typewriter-character.is-typed { visibility: visible; }
+.typewriter-caret { animation: guide-title-caret .72s step-end infinite; border-right: 2px solid var(--guide-amber); display: inline-block; height: .76em; margin-left: .09em; vertical-align: -.08em; }
+.hero-copy h1 { font-size: clamp(4rem, 6.6vw, 7.25rem); line-height: .98; margin: 24px 0 20px; }
+.hero-copy h1 em, .guide-page h2 em { color: var(--guide-amber); font-style: normal; }
+.hero-copy p { color: var(--guide-muted); font-size: clamp(15px, 1.45vw, 20px); letter-spacing: -.02em; line-height: 1.7; margin: 0 auto; max-width: 42em; }
+.route-board { align-items: stretch; display: flex; gap: 14px; margin-top: clamp(28px, 5vh, 52px); max-width: 1300px; width: min(100%, 1300px); }
+.route-board div { flex: 1; min-height: 116px; padding: 20px; text-align: left; }
+.route-board b { color: var(--guide-ink); display: block; font-family: "Noto Serif SC", serif; font-size: 21px; letter-spacing: -.04em; }
+.route-board span { color: var(--guide-muted); display: block; font-size: 12px; line-height: 1.65; margin-top: 9px; }
+.route-board i { align-self: center; color: var(--guide-amber); font-size: 25px; font-style: normal; }
+
+.guide-click-hint { align-items: center; bottom: 25px; color: var(--guide-muted); display: flex; font-size: 11px; gap: 8px; left: 50%; letter-spacing: .04em; position: absolute; transform: translateX(-50%); }
+.guide-click-hint i { animation: guide-bob 1.8s ease-in-out infinite; color: var(--guide-amber); font-size: 15px; font-style: normal; }
+
+.guide-page { background: radial-gradient(circle at 9% 92%, rgba(203, 221, 217, .22), transparent 26%), radial-gradient(circle at 91% 8%, rgba(242, 218, 169, .18), transparent 25%), rgba(251, 246, 233, .4); display: flex; flex-direction: column; justify-content: center; }
+.guide-page__heading { margin-bottom: clamp(22px, 3.7vh, 42px); max-width: 1160px; }
+.guide-page h2 { font-size: clamp(2.8rem, 4.65vw, 5.1rem); line-height: 1.1; margin: 11px 0 15px; max-width: 18ch; }
+.guide-page__heading > p { color: var(--guide-muted); font-size: clamp(14px, 1.27vw, 18px); line-height: 1.75; margin: 0; max-width: 67em; }
+
+.procedure-flow { align-items: center; display: flex; gap: 18px; justify-content: center; min-height: 252px; }
+.procedure-card { display: flex; flex: 0 1 340px; flex-direction: column; min-height: 226px; padding: 28px 25px; text-align: left; }
+.procedure-card, .instruction-card, .route-board div { background: rgba(255, 253, 246, .94); border: 1px solid rgba(255, 255, 255, .72); border-radius: 20px; box-shadow: var(--guide-shadow); isolation: isolate; overflow: hidden; position: relative; transition: box-shadow .3s ease, transform .3s ease; z-index: 0; }
+.procedure-card::after, .instruction-card::after, .route-board div::after { backdrop-filter: blur(15px) saturate(112%); -webkit-backdrop-filter: blur(15px) saturate(112%); background: rgba(255, 253, 246, .94); border-radius: inherit; content: ""; inset: 0; position: absolute; z-index: 1; }
+.procedure-card:hover, .instruction-card:hover, .route-board div:hover { box-shadow: 0 24px 58px rgba(15, 31, 57, .32); }
+.procedure-card > *, .instruction-card > *, .route-board div > * { position: relative; z-index: 2; }
+.route-board b { color: var(--guide-ink); }
+.route-board span { color: var(--guide-muted); }
+.procedure-card span, .instruction-card > span { color: #216d91; display: block; font-family: "Inter", sans-serif; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.procedure-card .is-optional { background: #d88937; border-radius: 999px; color: #fffaf0; display: inline-flex; letter-spacing: .07em; padding: 5px 9px; width: fit-content; }
+.procedure-card b { color: var(--guide-ink); font-family: "Noto Serif SC", serif; font-size: 26px; letter-spacing: -.045em; line-height: 1.25; margin-top: 20px; }
+.procedure-card small { color: #445f57; font-size: 12px; font-weight: 700; line-height: 1.5; margin-top: 9px; }
+.procedure-card p { color: #4b5552; font-size: 13px; line-height: 1.65; margin: auto 0 0; }
+.procedure-arrow { align-items: center; animation: guide-dash-flow .72s linear infinite; background-image: linear-gradient(90deg, var(--guide-amber) 0 50%, transparent 50% 100%); background-position: 0 0; background-repeat: repeat-x; background-size: 14px 2px; display: flex; flex: 0 0 70px; font-size: 0; height: 2px; position: relative; }
+.procedure-arrow::after { border-bottom: 5px solid transparent; border-left: 9px solid var(--guide-amber); border-top: 5px solid transparent; content: ""; position: absolute; right: -1px; top: -4px; }
+.procedure-note { background: rgba(255, 251, 241, .63); border-left: 3px solid var(--guide-amber); color: #665b4d; font-size: 15px; line-height: 1.8; margin: 24px auto 0; max-width: 1000px; min-height: 61px; padding: 16px 20px; width: 100%; }
+
+.instruction-layout { align-items: stretch; display: grid; gap: 16px; grid-template-columns: minmax(0, .82fr) 30px minmax(0, 1.35fr) 30px minmax(0, .95fr); }
+.instruction-layout--wide { grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr) 30px minmax(0, 1fr); }
+.instruction-card { min-height: 235px; padding: 25px; }
+.instruction-card--prompt { background: rgba(255, 253, 246, .18); }
+.instruction-card h3 { color: var(--guide-ink); font-size: clamp(20px, 1.75vw, 27px); line-height: 1.37; margin: 17px 0 13px; }
+.instruction-card p { color: #4b5552; font-size: 13px; line-height: 1.75; margin: 0; }
+.instruction-arrow, .route-board i { align-self: center; animation: guide-dash-flow .72s linear infinite; background-image: linear-gradient(90deg, var(--guide-amber) 0 50%, transparent 50% 100%); background-position: 0 0; background-repeat: repeat-x; background-size: 14px 2px; display: flex; font-size: 0; height: 2px; position: relative; width: 42px; }
+.instruction-arrow::after, .route-board i::after { border-bottom: 5px solid transparent; border-left: 9px solid var(--guide-amber); border-top: 5px solid transparent; content: ""; position: absolute; right: -1px; top: -4px; }
+.guide-tip { background: rgba(244, 234, 212, .66); border-left: 3px solid var(--guide-amber); color: #665b4d; font-size: 14px; line-height: 1.75; margin-top: 21px; max-width: 1180px; padding: 14px 19px; }
+.guide-tip b { color: var(--guide-amber); }
+
+@keyframes guide-node-enter { from { opacity: 0; transform: translateX(-16px) scale(.96); } to { opacity: 1; transform: translateX(0) scale(1); } }
+@keyframes guide-bob { 50% { transform: translateY(4px); } }
+@keyframes guide-grain { 0%, 100% { transform: translate(0, 0); } 20% { transform: translate(-2%, 1%); } 40% { transform: translate(2%, -1%); } 60% { transform: translate(1%, 2%); } 80% { transform: translate(-1%, -2%); } }
+@keyframes guide-dash-flow { to { background-position: 14px 0; } }
+@keyframes guide-hint-dash-flow { to { background-position: 10px 0; } }
+@keyframes guide-title-caret { 50% { border-right-color: transparent; } }
+
+@media (max-width: 940px) {
+  .guide-page { overflow-y: auto; justify-content: flex-start; padding-bottom: 60px !important; padding-top: 60px !important; }
+  .route-board { flex-wrap: wrap; }
+  .route-board div { flex-basis: calc(50% - 18px); }
+  .route-board i { display: none; }
+  .procedure-flow { align-items: stretch; flex-wrap: wrap; }
+  .procedure-card { flex-basis: min(100%, 390px); min-height: 190px; }
+  .procedure-arrow { align-self: center; }
+  .instruction-layout, .instruction-layout--wide { grid-template-columns: 1fr; }
+  .instruction-arrow { transform: rotate(90deg); }
+}
+
+@media (max-width: 620px) {
+  body.novel-guide .slide { padding: 30px 24px; }
+  .hero-copy h1 { font-size: clamp(3.2rem, 14vw, 4.75rem); }
+  .route-board { display: grid; grid-template-columns: 1fr; margin-top: 28px; }
+  .route-board div { min-height: auto; }
+  .guide-page h2 { font-size: clamp(2.35rem, 10vw, 3.6rem); }
+  .procedure-flow { display: grid; grid-template-columns: 1fr; }
+  .procedure-card { min-height: 160px; }
+  .procedure-arrow { justify-self: center; transform: rotate(90deg); }
+  .procedure-note { font-size: 13px; }
+  .deck-navigation-hint { bottom: 39px; font-size: 9px; }
+  .tutorial-progress { bottom: 14px; width: min(205px, calc(100vw - 36px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}

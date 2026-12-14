@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>KamiNoval · 小说创作操作教程</title>
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/animations/animations.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="novel-guide">
+  <canvas class="ambient-canvas" aria-hidden="true"></canvas>
+  <div class="deck-navigation-hint" aria-hidden="true"><span>点击空白处下一页</span><i></i><span>右键返回上一页</span></div>
+  <main class="deck">
+    <section class="slide guide-hero" data-title="完整创作路径">
+      <div class="hero-copy" data-anim="fade-up">
+        <span class="guide-label">KAMINOVAL · 操作教程</span>
+        <h1>从新建项目，<br>到<em>迎来结局</em>。</h1>
+        <p>这不是写作理论课。按照下面的顺序操作，就能完成一部小说从设定、第一幕、正文到终幕的完整循环。</p>
+      </div>
+      <div class="route-board">
+        <div><b>准备项目</b><span>01 新建项目 · 02 配置 AI · 03 文风 · 04 世界观</span></div>
+        <i>→</i>
+        <div><b>启动剧情</b><span>05–11 建档、起步建议、目标、第一幕</span></div>
+        <i>→</i>
+        <div><b>持续写作</b><span>12–19 检查、确认、正文、下一幕循环</span></div>
+        <i>→</i>
+        <div><b>收束故事</b><span>20 控制终幕走向，完成全书</span></div>
+      </div>
+      <div class="notes">这是实际操作路径总览。后续每页都按进入位置、具体操作和完成结果说明，不要求用户先理解抽象的写作术语。</div>
+    </section>
+
+    <section class="slide guide-page" data-title="新建项目与配置 AI">
+      <div class="guide-page__heading"><span class="guide-label">01–02 · 建立可用项目</span><h2>先创建项目，<em>再让 AI 可以工作。</em></h2><p>按从左到右的完整流程操作。完成这一页后再进入文风页；不需要先把角色、地点或剧情全部写完。</p></div>
+      <div class="procedure-flow" data-procedure>
+        <button class="procedure-card is-visible" type="button" data-step-note="进入工作区选择页，点击“新建项目”。填写项目名称、简介和题材；创建后进入该项目。"><span>步骤 01</span><b>新建项目</b><small>工作区 → 新建项目</small><p>填写名称、简介、题材</p></button><i class="procedure-arrow">→</i>
+        <button class="procedure-card" type="button" data-step-note="点击顶部“设置”，进入“AI 设置”。选择供应商与模型，输入你自己的 API Key；设置会自动保存在本机，不上传到服务端。"><span>步骤 02</span><b>配置 AI</b><small>顶部设置 → AI 设置</small><p>供应商、模型、API Key</p></button><i class="procedure-arrow">→</i>
+        <button class="procedure-card" type="button" data-step-note="确认 AI 状态显示已配置后再继续。若无法生成，先回到 AI 设置检查 Key、供应商、模型和网络。"><span>完成</span><b>检查连接状态</b><small>AI 设置页面</small><p>确认模型可用，再写故事</p></button>
+      </div>
+      <div class="procedure-note" data-procedure-caption>进入工作区选择页，点击“新建项目”。填写项目名称、简介和题材；创建后进入该项目。</div>
+      <div class="notes">项目是所有小说资料的本地容器。AI Key 由用户在安装后自行填写；教程明确说明它保存在本机而非服务端。</div>
+    </section>
+
+    <section class="slide guide-page" data-title="导入或提取文风">
+      <div class="guide-page__heading"><span class="guide-label">03 · 在生成前固定表达方向</span><h2>进入文风页，<em>导入或提取你想要的文风。</em></h2><p>文风用于约束正文的叙述语气、词汇、句式与节奏。先保存一个可用文风，再让后续生成以它为参考；它不会替代你的剧情和人物设定。</p></div>
+      <div class="instruction-layout instruction-layout--wide" data-anim="fade-up">
+        <article class="instruction-card"><span>进入位置</span><h3>项目侧栏 → 文风</h3><p>在项目中打开“文风”页面。已有文风可直接编辑；还没有时，先新建一份文风档案。</p></article><div class="instruction-arrow">→</div>
+        <article class="instruction-card"><span>两种建立方式</span><h3>导入样例 / 提取文风</h3><p>有现成范文、自己的旧稿或文风说明时，选择导入并粘贴/上传内容；想让 AI 分析一段文本时，选择“提取文风”，确认分析对象只包含你允许参考的文字。</p></article><div class="instruction-arrow">→</div>
+        <article class="instruction-card"><span>保存前检查</span><h3>确认语气、视角与禁忌</h3><p>检查叙述视角、句式节奏、常用词、对白风格和避免项；修改到符合预期后保存。以后生成正文时选择这份文风即可。</p></article>
+      </div>
+      <div class="guide-tip"><b>建议使用自己的文字或已获授权的样例。</b>提取结果是写作参考，不应逐句模仿或复制原文；不满意可继续编辑文风说明后再保存。</div>
+      <div class="notes">文风步骤放在 AI 配置之后、世界观之前，确保用户在生成起步建议和正文前就能准备表达约束。它是可编辑的参考档案，不会自动改变已确认的剧情事实。</div>
+    </section>
+
+    <section class="slide guide-page" data-title="让 AI 建立世界观">
+      <div class="guide-page__heading"><span class="guide-label">04 · 先让 AI 帮你搭设定</span><h2>打开右侧 AI 对话框，<em>先做世界观设定。</em></h2><p>不必一次写完世界。先告诉 AI 你已有的灵感、题材和想避开的内容，再把满意的结果保存进项目档案。</p></div>
+      <div class="instruction-layout" data-anim="fade-up">
+        <article class="instruction-card"><span>进入位置</span><h3>项目 → 正文</h3><p>打开任意正文/写作页面；点击右侧 AI 对话框。即使还没有正文，也可以先在这里开始对话。</p></article>
+        <div class="instruction-arrow">→</div>
+        <article class="instruction-card instruction-card--prompt"><span>输入可以直接这样写</span><h3>“为一部蒸汽奇幻悬疑小说建立世界观：写出权力结构、魔法代价、城市规则、三条禁忌和可引发第一幕的失衡事件。”</h3><p>同时补充：时代、氛围、主角身份、你不想要的套路。</p></article>
+        <div class="instruction-arrow">→</div>
+        <article class="instruction-card"><span>保存结果</span><h3>接受可用设定</h3><p>将 AI 给出的规则、势力、时间线或传说保存/同步为世界观资料。以后剧情树和正文生成会读取已确认的设定。</p></article>
+      </div>
+      <div class="guide-tip"><b>不要只说“帮我写世界观”。</b>说明题材、冲突、尺度与限制，AI 才能给出可用于后续剧情的规则；不满意就继续追问或要求改写。</div>
+      <div class="notes">此页对应用户要求的 AI 对话设定世界观。其关键是用户主动对话、审阅结果并保存可用事实，而非让模型自动把未经确认的内容当成设定。</div>
+    </section>
+
+    <section class="slide guide-page" data-title="可选补充角色地点和资料">
+      <div class="guide-page__heading"><span class="guide-label">05–07 · 可选资料准备</span><h2>需要素材时，<em>再补角色、地点和资料。</em></h2><p>这三步可跳过；但已经确定、会反复出现的内容建议在生成第一幕前保存为项目档案。</p></div>
+      <div class="procedure-flow procedure-flow--three" data-procedure>
+        <button class="procedure-card is-visible" type="button" data-step-note="可选：进入“人物”，填写偏好后点击“抽三张角色卡”。AI 会生成 3 张候选角色卡；勾选想保留的角色并保存到角色档案。"><span class="is-optional">可选 05</span><b>角色抽卡</b><small>人物 → 角色抽卡</small><p>偏好 → 抽三张 → 勾选保存</p></button><i class="procedure-arrow">→</i>
+        <button class="procedure-card" type="button" data-step-note="可选：进入“地点”，点击“新建地点”。填写地点名、氛围、描述、视觉标签和连接地点，然后保存。"><span class="is-optional">可选 06</span><b>地点设定</b><small>地点 → 新建地点</small><p>名称、氛围、描述、连接</p></button><i class="procedure-arrow">→</i>
+        <button class="procedure-card" type="button" data-step-note="可选：进入“资料”，新建资料页或导入本地 TXT/Markdown。保存参考设定、考据、人物原型或时间线，供 AI 在相关任务中检索。"><span class="is-optional">可选 07</span><b>资料补充</b><small>资料 → 新建 / 导入</small><p>TXT、Markdown、参考笔记</p></button>
+      </div>
+      <div class="procedure-note" data-procedure-caption>可选：进入“人物”，填写偏好后点击“抽三张角色卡”。AI 会生成 3 张候选角色卡；勾选想保留的角色并保存到角色档案。</div>
+      <div class="notes">角色抽卡可以基于项目设定自创候选角色。地点与资料均不强制；但需要持续参与剧情的角色或地点应存在于档案中，方便后续检索和一致性审查。</div>
+    </section>
+
+    <section class="slide guide-page" data-title="剧情树起步建议">
+      <div class="guide-page__heading"><span class="guide-label">08 · 进入剧情树</span><h2>先要起步建议，<em>不要直接生成第一幕。</em></h2><p>起步建议是 AI 给出的三种开局方向。它会结合项目简介、题材、已保存的世界观、角色和地点，而不是只凭一句泛泛要求写开头。</p></div>
+      <div class="instruction-layout instruction-layout--wide" data-anim="fade-up">
+        <article class="instruction-card"><span>进入位置</span><h3>项目侧栏 → 剧情树</h3><p>首次进入没有剧情幕时，找到“起步建议”区域。</p></article><div class="instruction-arrow">→</div>
+        <article class="instruction-card"><span>点击</span><h3>生成起步建议</h3><p>选择开篇方式，或填写一句开篇构想。AI 返回 3 个具体开局：主角处境、触发事件、首次阻力和幕末压力。</p></article><div class="instruction-arrow">→</div>
+        <article class="instruction-card"><span>你的操作</span><h3>选 1 个方向，必要时修改</h3><p>只选择你愿意写的方向；不满意可重新生成，或直接编辑开篇构想再生成。</p></article>
+      </div>
+      <div class="guide-tip"><b>起步建议不是正文。</b>它只确定第一幕要发生的事，以及第一幕预计覆盖多少章；正文要在大纲确认后生成。</div>
+      <div class="notes">剧情树的起步建议是整个后续生成的入口。它明确区分建议、第一幕大纲与正文，避免用户误认为一次操作便会自动写完整部小说。</div>
+    </section>
+
+    <section class="slide guide-page" data-title="小说类别与故事目标">
+      <div class="guide-page__heading"><span class="guide-label">09–10 · 给生成器明确约束</span><h2>选小说类别，<em>再填写故事目标与结局。</em></h2><p>这两项都在剧情树中完成。类别提供观察点；故事目标决定预计篇幅与结局门槛，二者都不会替你强制指定情节。</p></div>
+      <div class="procedure-flow" data-procedure>
+        <button class="procedure-card is-visible" type="button" data-step-note="在剧情树起步区域找到“题材标签”。按作品选择一个或多个类别；它用于提示起步、正文和审校关注点，不会替你规定人物、情节或结局。"><span>步骤 09</span><b>设定小说类别</b><small>剧情树 → 题材标签</small><p>可多选，用于生成与审校</p></button><i class="procedure-arrow">→</i>
+        <button class="procedure-card" type="button" data-step-note="打开“故事目标与终局”。填写目标最少/最多章节、主线最终结果、主角最终状态；勾选本书必须回收的长线，点击“保存故事目标”。"><span>步骤 10</span><b>设定故事目标</b><small>剧情树 → 故事目标与终局</small><p>篇幅、主线结果、主角状态、必回收线</p></button><i class="procedure-arrow">→</i>
+        <button class="procedure-card" type="button" data-step-note="保存后，后续“生成下一幕”会读取这些目标：未到终局阶段时不会突然强行结局；接近目标时会开始给出合流、终幕或尾声方向。"><span>作用</span><b>控制长篇节奏</b><small>自动参与后续推荐</small><p>避免最后几幕突然塞完主线</p></button>
+      </div>
+      <div class="procedure-note" data-procedure-caption>在剧情树起步区域找到“题材标签”。按作品选择一个或多个类别；它用于提示起步、正文和审校关注点，不会替你规定人物、情节或结局。</div>
+      <div class="notes">故事目标界面是篇幅契约和终局门控的实际入口。必回收线应是真正必须在本书收束的长线，而非每一个出现过的幕。</div>
+    </section>
+
+    <section class="slide guide-page" data-title="生成第一幕大纲">
+      <div class="guide-page__heading"><span class="guide-label">11 · 从建议生成第一幕</span><h2>选择起步建议后，<em>生成第一幕大纲。</em></h2><p>第一幕不是“故事介绍”。它应写清这一幕的具体事件、场景推进、人物选择、悬念，并给后续幕留下可承接的压力。</p></div>
+      <div class="instruction-layout" data-anim="fade-up">
+        <article class="instruction-card"><span>点击</span><h3>采用起步建议 / 生成第一幕</h3><p>选择一个方向后生成第一卷第一幕。系统同时给出预计章节数和 3–12 个结构段。</p></article><div class="instruction-arrow">→</div>
+        <article class="instruction-card"><span>检查大纲内容</span><h3>逐段看“建置、触发、冲突、转折、高潮、收束”</h3><p>这些是结构段标签；重点看每一段写的具体事件是否符合你想要的开局。</p></article><div class="instruction-arrow">→</div>
+        <article class="instruction-card"><span>检查新增档案</span><h3>持续登场的新角色 / 地点必须带补丁</h3><p>接受后会创建相应角色或地点档案；无名路人和一次性地点不需要建档。</p></article>
+      </div>
+      <div class="guide-tip"><b>需要修改时：</b>先修改幕标题、摘要、结构段或起步建议，再进入检查和确认；不要把不满意的大纲直接扩写成正文。</div>
+      <div class="notes">第一幕生成会依赖此前题材、起步建议、世界观、角色和地点。用户需要检查实际事件和结构段，而不是只看标题是否好听。</div>
+    </section>
+
+    <section class="slide guide-page" data-title="大纲检查与连续性确认">
+      <div class="guide-page__heading"><span class="guide-label">12–14 · 生成后先审阅</span><h2>先检查，再更新，再<em>接收连续性事实。</em></h2><p>质量检测和世界观更新可选；连续性确认用于决定哪些新事实可以正式进入下一次生成的上下文。</p></div>
+      <div class="procedure-flow procedure-flow--three" data-procedure>
+        <button class="procedure-card is-visible" type="button" data-step-note="可选：在剧情树上方点击“AI 质量检测”。查看因果、人物动机、节奏、线索、设定冲突与连续性评分；逐条读证据和修改建议，可手动编辑或使用 AI 修订。"><span class="is-optional">可选 12</span><b>AI 质量检测</b><small>剧情树 → AI 质量检测</small><p>问题、证据、建议、连续性评分</p></button><i class="procedure-arrow">→</i>
+        <button class="procedure-card" type="button" data-step-note="可选：点击“世界观更新”。它会根据当前幕事实检查是否出现需要同步的规则、冲突、地点或势力；只接受你认可的更新建议。"><span class="is-optional">可选 13</span><b>世界观更新</b><small>剧情树 → 世界观更新</small><p>规则、地点、势力、冲突补丁</p></button><i class="procedure-arrow">→</i>
+        <button class="procedure-card" type="button" data-step-note="在右侧“本幕连续性”查看待接收事实与状态。确认无误后点击“接受并同步”，把事实、长线变化、章节状态同步到摘要、索引、长期记忆和 Dashboard。"><span>步骤 14</span><b>连续性确认</b><small>剧情树 → 本幕连续性</small><p>接受并同步已确认事实</p></button>
+      </div>
+      <div class="procedure-note" data-procedure-caption>可选：在剧情树上方点击“AI 质量检测”。查看因果、人物动机、节奏、线索、设定冲突与连续性评分；逐条读证据和修改建议，可手动编辑或使用 AI 修订。</div>
+      <div class="notes">此页严格区分可选的 AI 质量检测和世界观更新，与需要作者审阅后接收的连续性事实。若出现阻断性连续性问题，需要先处理关联长线，不能强行同步。</div>
+    </section>
+
+    <section class="slide guide-page" data-title="确认大纲并生成正文">
+      <div class="guide-page__heading"><span class="guide-label">15–16 · 让一幕进入正文阶段</span><h2>确认幕大纲，<em>再生成章节正文。</em></h2><p>确认是分界线：确认前它只是可随意调整的提案；确认后它成为章节写作、连续性和下一幕推荐可依据的已确认幕。</p></div>
+      <div class="procedure-flow" data-procedure>
+        <button class="procedure-card is-visible" type="button" data-step-note="检查标题、摘要、结构段、预计章节数和长线变化后，点击“确认幕大纲”。质量检测低分不会替你拦截确认，但应先读建议。"><span>步骤 15</span><b>确认幕大纲</b><small>剧情树 → 确认幕大纲</small><p>提案变为已确认幕</p></button><i class="procedure-arrow">→</i>
+        <button class="procedure-card" type="button" data-step-note="确认后，在当前幕点击“生成章节”或“生成正文”。系统按本幕章节范围建立章节，并为每章准备对应场景与写作画布。"><span>步骤 16</span><b>生成正文内容</b><small>当前幕 → 生成章节 / 正文</small><p>为本幕建立章节与写作画布</p></button><i class="procedure-arrow">→</i>
+        <button class="procedure-card" type="button" data-step-note="进入“正文”页面，逐章阅读 AI 草稿。正文完成后，只有真正写进文本的事件才会成为可提交的新事实；大纲里的计划不等于已发生。"><span>你的检查</span><b>逐章阅读与修改</b><small>项目侧栏 → 正文</small><p>确认事实真的已写入文本</p></button>
+      </div>
+      <div class="procedure-note" data-procedure-caption>检查标题、摘要、结构段、预计章节数和长线变化后，点击“确认幕大纲”。质量检测低分不会替你拦截确认，但应先读建议。</div>
+      <div class="notes">确认幕和生成正文是两个独立动作。小说事实只应从已写出的正文中提取，避免将“计划会发生的事”错误同步进项目记忆。</div>
+    </section>
+
+    <section class="slide guide-page" data-title="正文右键润色和重写">
+      <div class="guide-page__heading"><span class="guide-label">17 · 可选正文编辑</span><h2>正文不顺时，<em>选中一段再右键处理。</em></h2><p>润色和重写都是可选动作。先选中你要改的文字；没有选区时，不要让 AI 不受控制地改整章。</p></div>
+      <div class="instruction-layout" data-anim="fade-up">
+        <article class="instruction-card"><span>第一步</span><h3>进入正文页，选中一段文字</h3><p>只选需要调整的句子、段落或场景。保留上下文足以理解人物、动作和语气。</p></article><div class="instruction-arrow">→</div>
+        <article class="instruction-card"><span>右键 → 润色</span><h3>改句式、节奏与措辞</h3><p>润色应保持原有事件、人物关系、叙事视角和语气不变，适合表达已对但读起来不顺的内容。</p></article><div class="instruction-arrow">→</div>
+        <article class="instruction-card"><span>右键 → 重写</span><h3>重写选区的表达</h3><p>重写会让表达更有张力、更自然，但仍应保持核心事实与视角稳定。先对比结果，再决定是否替换。</p></article>
+      </div>
+      <div class="guide-tip"><b>建议：</b>大改剧情先回到幕大纲；润色/重写只处理已经写出的表达，不应用来偷偷改变人物关系、时间线或关键事实。</div>
+      <div class="notes">此页说明右键“润色”和“重写”的真实用途与边界。它们服务于选中文本的表达调整，不能替代剧情树上的结构性修改。</div>
+    </section>
+
+    <section class="slide guide-page" data-title="生成下一幕并重复循环">
+      <div class="guide-page__heading"><span class="guide-label">18–19 · 让故事按状态继续</span><h2>回到剧情树，<em>生成下一幕大纲并重复循环。</em></h2><p>每生成一幕，系统都会读取已确认幕、已接收事实、相关角色地点、终局目标和必要回收线。它不会只凭上一段正文盲目续写。</p></div>
+      <div class="procedure-flow procedure-flow--three" data-procedure>
+        <button class="procedure-card is-visible" type="button" data-step-note="回到剧情树，选中当前已确认幕，点击“生成下一幕大纲”。AI 会给出多个方向和每个方向的章节数、结构段、长线变化及是否接近终幕。"><span>步骤 18</span><b>生成下一幕大纲</b><small>剧情树 → 生成下一幕大纲</small><p>多个方向、章节数、长线变化</p></button><i class="procedure-arrow">→</i>
+        <button class="procedure-card" type="button" data-step-note="选择一个方向后，重复：AI 质量检测（可选）→ 世界观更新（可选）→ 连续性确认 → 确认幕大纲 → 生成正文 → 正文右键润色/重写（可选）。"><span>步骤 19</span><b>重复本幕循环</b><small>每一幕都走同一套操作</small><p>检查 → 确认 → 正文 → 同步</p></button><i class="procedure-arrow">→</i>
+        <button class="procedure-card" type="button" data-step-note="一幕可以同时推进主线、情感线、世界观线，也可以推进支线、伏笔线和线索线。检查“长线变化”是否写明了本幕前后发生的可观察变化。"><span>查看</span><b>长线变化</b><small>每次生成后的幕信息</small><p>允许多线并行，不强迫一幕一线</p></button>
+      </div>
+      <div class="procedure-note" data-procedure-caption>回到剧情树，选中当前已确认幕，点击“生成下一幕大纲”。AI 会给出多个方向和每个方向的章节数、结构段、长线变化及是否接近终幕。</div>
+      <div class="notes">此页将首次幕之后的重复路径写成明确操作串。它说明生成上下文来自项目事实和目标，也强调一个幕可以多线并行推进。</div>
+    </section>
+
+    <section class="slide guide-page" data-title="控制终幕并迎来结局">
+      <div class="guide-page__heading"><span class="guide-label">20 · 让结局按承诺发生</span><h2>接近篇幅目标时，<em>选择终幕方向，不再继续追加普通幕。</em></h2><p>终幕不是“字数到了就结束”。它必须完成主线最终结果、主角最终状态和必回收线，再生成终幕正文后才能标记全书完成。</p></div>
+      <div class="procedure-flow" data-procedure>
+        <button class="procedure-card is-visible" type="button" data-step-note="在剧情树检查“故事目标与终局”中的已规划章节数、主线最终结果、主角最终状态与必回收线。若还没有准备好结局，先调整目标或继续生成合流方向。"><span>终幕前</span><b>检查终局门控</b><small>剧情树 → 故事目标与终局</small><p>篇幅、终局、主角、回收线</p></button><i class="procedure-arrow">→</i>
+        <button class="procedure-card" type="button" data-step-note="生成下一幕时，选择被标记为“终幕”或“尾声”的方向。确认该幕大纲后，系统停止追加普通幕，转而要求完成终幕正文。"><span>选择</span><b>确认终幕方向</b><small>剧情树 → 下一幕方向</small><p>终幕 / 尾声，不再盲目续写</p></button><i class="procedure-arrow">→</i>
+        <button class="procedure-card" type="button" data-step-note="按前面的流程生成终幕正文并完成章节。确认终幕大纲和正文均完成后，点击标记全书完结。若想继续写，可重新开启故事并调整篇幅目标。"><span>完成</span><b>迎来结局</b><small>终幕正文完成后</small><p>标记全书完结，或重新开启</p></button>
+      </div>
+      <div class="procedure-note" data-procedure-caption>在剧情树检查“故事目标与终局”中的已规划章节数、主线最终结果、主角最终状态与必回收线。若还没有准备好结局，先调整目标或继续生成合流方向。</div>
+      <div class="guide-tip"><b>最终检查清单：</b>主线结果是否兑现？主角是否抵达最终状态？勾选的必回收线是否已收束？如果答案是否定的，终幕应先处理它们，而不是立刻结束。</div>
+      <div class="guide-click-hint"><span>点击空白处返回教程开头</span><i aria-hidden="true">↺</i></div>
+      <div class="notes">结局页清晰说明终幕控制。只有一幕被确认是终幕、终幕大纲已确认且终幕正文完成后，才允许标记全书完结。</div>
+    </section>
+  </main>
+  <script src="assets/runtime.js"></script>
+  <script src="guide-runtime.js"></script>
+</body>
+</html>

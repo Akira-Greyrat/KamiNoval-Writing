@@ -1,0 +1,23 @@
+{
+  "name": "kaminoval",
+  "license": "MIT",
+  "private": true,
+  "packageManager": "pnpm@11.7.0",
+  "scripts": {
+    "dev": "turbo run dev --parallel --filter=!@kaminoval/desktop",
+    "desktop:doctor": "pnpm --filter @kaminoval/desktop run doctor",
+    "desktop:dev": "pnpm --filter @kaminoval/desktop run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "test": "pnpm exec vitest run",
+    "typecheck": "turbo run typecheck",
+    "format": "prettier --write \"apps/web/{app,components,lib}/**/*.{ts,tsx,css}\" \"packages/*/{src,test}/**/*.ts\""
+  },
+  "devDependencies": {
+    "playwright": "^1.61.1",
+    "prettier": "^3.9.1",
+    "turbo": "^2.10.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.6"
+  }
+}

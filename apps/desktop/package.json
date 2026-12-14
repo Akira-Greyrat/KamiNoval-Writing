@@ -1,0 +1,30 @@
+{
+  "name": "@kaminoval/desktop",
+  "private": true,
+  "version": "1.1.27",
+  "productName": "KamiNoval",
+  "description": "KamiNoval Tauri desktop shell",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:web": "node scripts/dev-web.mjs",
+    "doctor": "node scripts/doctor.mjs",
+    "serve:web": "node scripts/serve-web.mjs",
+    "sidecar:check": "node scripts/check-sidecar-assets.mjs",
+    "runtime:check": "node scripts/runtime-guardian-contract.mjs",
+    "sidecar:prepare-dev": "node scripts/prepare-dev-sidecar.mjs",
+    "sidecar:prepare": "node scripts/prepare-sidecar.mjs",
+    "sidecar:smoke": "node scripts/smoke-sidecar.mjs && node scripts/smoke-portable-runtime.mjs",
+    "build": "tauri build",
+    "release:prepare": "node scripts/prepare-sidecar.mjs && node scripts/strip-release-fixtures.mjs && node scripts/check-sidecar-assets.mjs",
+    "config:check": "node scripts/check-tauri-config.mjs && node scripts/runtime-guardian-contract.mjs",
+    "typecheck": "node scripts/doctor.mjs && pnpm run sidecar:prepare-dev && cargo check --manifest-path src-tauri/Cargo.toml",
+    "release:sign": "node scripts/sign-windows-release.mjs"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.11.1",
+    "@tauri-apps/plugin-opener": "^2.5.4"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.11.3"
+  }
+}

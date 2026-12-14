@@ -1,0 +1,36 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "preserve",
+    "allowJs": false,
+    "baseUrl": ".",
+    "incremental": true,
+    "isolatedModules": true,
+    "paths": {
+      "@kaminoval/common": ["../../packages/common/src/index.ts"],
+      "@kaminoval/domain": ["../../packages/domain/src/index.ts"],
+      "@kaminoval/export": ["../../packages/export/src/index.ts"],
+      "@kaminoval/providers": ["../../packages/providers/src/index.ts"],
+      "@kaminoval/skills": ["../../packages/skills/src/index.ts"],
+      "@kaminoval/storage": ["../../packages/storage/src/index.ts"],
+      "@kaminoval/ui": ["../../packages/ui/src/index.ts"],
+      "@/components/*": ["components/*"],
+      "@/lib/*": ["lib/*"]
+    },
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "noEmit": true
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    "next-env.d.ts",
+    ".next/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}
