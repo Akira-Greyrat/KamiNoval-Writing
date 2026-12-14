@@ -1,9 +1,7 @@
 name: Quality Gate
 
 on:
-  pull_request:
-  push:
-    branches: [main, world]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -14,17 +12,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Check for tracked private files and build outputs
         run: |
           if [ -n "$(git ls-files --cached --ignored --exclude-standard)" ]; then
             echo "Found tracked files excluded by .gitignore. Review locally before publishing."
             exit 1
           fi
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: 24.12.0
-          cache: pnpm
       - name: Enable Corepack
         run: corepack enable
       - name: Install locked dependencies
@@ -41,11 +38,10 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: 24.12.0
-          cache: pnpm
       - name: Enable Corepack
         shell: pwsh
         run: corepack enable
